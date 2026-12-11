@@ -21,6 +21,18 @@ The build is a normal static site. Upload the contents of `dist/` to any static
 host (Netlify, Vercel, GitHub Pages, a folder on your own server). There is no
 backend and no environment variable to set.
 
+### Already published on GitHub Pages
+
+The site lives in <https://github.com/aturrehman1234-del/marine> and is online at
+**https://aturrehman1234-del.github.io/marine/**.
+
+Publishing is automatic: every push to `main` triggers
+`.github/workflows/deploy.yml`, which installs, builds and deploys `dist/` to
+Pages (Settings → Pages → Source: *GitHub Actions*). Nothing in `dist/` is
+committed; Pages always builds from source. Asset URLs are relative
+(`base: './'`), so the same build also works on a custom domain or in any
+subfolder.
+
 ---
 
 ## What is on the page
@@ -259,6 +271,9 @@ lines are at the bottom of `src/components/Voice.jsx`; the ending copy is in
 
 ## Honest limitations
 
+- The GitHub repository is **public**, which means the photograph and the song
+  are public files too. If you ever want the memories private, make the repo
+  private (Pages then needs a paid plan) or move the media behind a private host.
 - The song is the commercial track you supplied (`public/audio/the-rose.mp3`).
   Confirm you have the rights to host it publicly. If it ever fails to load, the
   site falls back to original generated music instead of going silent.
