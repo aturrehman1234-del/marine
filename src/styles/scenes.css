@@ -1,0 +1,482 @@
+/* ==========================================================================
+   The little film + the six long-distance scenes
+   ========================================================================== */
+
+/* ------------------------------- film ------------------------------- */
+
+.film {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.film__screen {
+  position: relative;
+  aspect-ratio: 640 / 300;
+  border-radius: clamp(16px, 2.4vw, 24px);
+  overflow: hidden;
+  background: #0b1030;
+  border: 1px solid rgba(255, 196, 219, 0.16);
+  box-shadow: var(--shadow-lift);
+}
+
+.film__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.film__screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 0%, transparent 55%, rgba(6, 4, 16, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* the playhead */
+.film__progress {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #ffb7d2, #ffd9a3);
+  border-radius: inherit;
+}
+
+.film__screen.is-live ~ .film__bar .film__progress {
+  animation: film-progress 12s linear infinite;
+}
+
+@keyframes film-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* in-film loops — all opacity / translate / scale, and only while visible */
+.film__screen.is-live .film__traveler {
+  animation: film-fly 7s cubic-bezier(0.4, 0.1, 0.6, 0.9) infinite;
+}
+
+.film__screen.is-live .film__traveler--a {
+  animation-delay: 0s;
+}
+
+.film__screen.is-live .film__traveler--b {
+  animation-delay: -3.4s;
+}
+
+@keyframes film-fly {
+  0% {
+    transform: translate(196px, 168px) scale(0.65);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(346px, 87px) scale(1.1);
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(470px, 156px) scale(0.65);
+    opacity: 0;
+  }
+}
+
+.film__screen.is-live .film__dots circle {
+  animation: typing 1.5s ease-in-out infinite;
+}
+
+.film__screen.is-live .film__dots circle:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.film__screen.is-live .film__dots circle:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2.2px);
+  }
+}
+
+.film__screen.is-live .film__moon {
+  animation: film-moon 9s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes film-moon {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+
+.film__dots circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.film.is-paused .film__screen *,
+.film.is-paused .film__progress {
+  animation-play-state: paused !important;
+}
+
+.film__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: -26px;
+  margin-inline: clamp(12px, 3vw, 26px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(16, 11, 34, 0.86);
+  border: 1px solid rgba(255, 196, 219, 0.18);
+  box-shadow: 0 12px 30px -18px #000;
+}
+
+.film__play {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(255, 196, 219, 0.14);
+  transition: background-color 0.2s ease;
+}
+
+.film__play:hover {
+  background: rgba(255, 196, 219, 0.24);
+}
+
+.film__icon {
+  width: 5px;
+  height: 13px;
+  background: #ffd9e6;
+  border-radius: 1px;
+  box-shadow: 8px 0 0 #ffd9e6;
+  margin-left: 3px;
+}
+
+.film__icon.is-play {
+  width: 0;
+  height: 0;
+  background: none;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 7px 0 7px 11px;
+  border-color: transparent transparent transparent #ffd9e6;
+  border-radius: 0;
+  margin-left: 3px;
+}
+
+.film__track {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.film__time {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 214, 231, 0.6);
+  white-space: nowrap;
+}
+
+.film__caption {
+  margin: 1.1rem auto 0;
+  max-width: 52ch;
+  text-align: center;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: rgba(240, 219, 240, 0.66);
+  text-wrap: pretty;
+}
+
+/* ------------------------------ scenes ------------------------------ */
+
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.scene-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(170deg, rgba(255, 214, 231, 0.085), rgba(12, 8, 28, 0.5) 62%);
+  border: 1px solid rgba(255, 196, 219, 0.13);
+  contain: content;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s ease;
+}
+
+@media (hover: hover) {
+  .scene-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 196, 219, 0.3);
+  }
+}
+
+.scene-card__art {
+  position: relative;
+  aspect-ratio: 320 / 250;
+  background:
+    radial-gradient(90% 70% at 50% 20%, rgba(150, 110, 220, 0.22), transparent 70%),
+    linear-gradient(180deg, #191036 0%, #241238 100%);
+}
+
+.scene-card__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, rgba(12, 8, 26, 0.72) 100%);
+  pointer-events: none;
+}
+
+.scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scene-card__text {
+  padding: clamp(14px, 2.2vw, 22px) clamp(15px, 2.2vw, 22px) clamp(18px, 2.6vw, 24px);
+}
+
+.scene-card__text h3 {
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.3rem);
+  color: var(--cream);
+  letter-spacing: 0.01em;
+}
+
+.scene-card__text p {
+  margin-top: 0.45rem;
+  font-size: clamp(0.92rem, 0.9rem + 0.2vw, 1rem);
+  line-height: 1.62;
+  font-style: italic;
+  color: rgba(238, 220, 240, 0.66);
+  text-wrap: pretty;
+}
+
+/* scene motion, gated by the shared "is-live" observer */
+.scene-card.is-live .anim-dots circle {
+  animation: typing 1.5s ease-in-out infinite;
+}
+
+.scene-card.is-live .anim-dots circle:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.scene-card.is-live .anim-dots circle:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.anim-dots circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scene-card.is-live .anim-bubble {
+  animation: soft-glow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes soft-glow {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scene-card.is-live .anim-rise {
+  animation: scene-rise 4.4s ease-out infinite;
+}
+
+@keyframes scene-rise {
+  0% {
+    translate: 0 6px;
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    translate: 0 -26px;
+    opacity: 0;
+  }
+}
+
+.scene-card.is-live .anim-twinkle {
+  animation: twinkle-soft 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle-soft {
+  from {
+    opacity: 0.35;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+
+.scene-card.is-live .anim-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beat 2.4s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    scale: 1;
+  }
+  12% {
+    scale: 1.12;
+  }
+  24% {
+    scale: 1;
+  }
+  36% {
+    scale: 1.07;
+  }
+}
+
+.scene-card.is-live .anim-waves {
+  animation: waves 2.6s ease-in-out infinite;
+}
+
+@keyframes waves {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.scene-card.is-live .anim-travel {
+  animation: scene-travel 6s ease-in-out infinite;
+}
+
+@keyframes scene-travel {
+  0% {
+    transform: translate(96px, 176px) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(214px, 158px) scale(0.7);
+    opacity: 0;
+  }
+}
+
+.anim-twinkle,
+.anim-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ------------------------------ kids idle ------------------------------ */
+
+.kid .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-live .kid .eye,
+.cover .kid .eye {
+  animation: blink 7.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  93.5% {
+    transform: scaleY(0.1);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 940px) {
+  .scenes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .scenes {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4vw;
+    margin-inline: -4vw;
+    padding-inline: 4vw;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .scenes::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scene-card {
+    flex: 0 0 79%;
+    scroll-snap-align: center;
+  }
+
+  .scene-card__art {
+    aspect-ratio: 320 / 236;
+  }
+}

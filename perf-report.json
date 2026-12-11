@@ -1,0 +1,403 @@
+{
+  "results": {
+    "mobile360": {
+      "initial": {
+        "lcp": 0,
+        "cls": 0,
+        "longtasks": 2,
+        "longtaskMs": 258,
+        "docH": 800,
+        "overflowX": 0,
+        "textOverflow": [],
+        "fontsReady": "loaded",
+        "cssPX": "auto",
+        "cover": {
+          "scrollH": 800,
+          "clientH": 800,
+          "clipped": false
+        },
+        "cursor": "pointer",
+        "media": {
+          "hover": false,
+          "fine": false
+        }
+      },
+      "afterOpen": {
+        "coverGone": true,
+        "mainInert": false,
+        "scrollY": 0,
+        "prologueVisible": true,
+        "musicButton": {
+          "x": 304,
+          "y": 744,
+          "w": 44,
+          "h": 44
+        }
+      },
+      "letter": {
+        "exists": true,
+        "paragraphs": 15,
+        "imgLoaded": true,
+        "imgSrc": "/memory/memory-720.avif",
+        "imgNatural": "720x394",
+        "letterWidth": 331
+      },
+      "photoDialog": {
+        "open": true,
+        "imgLoaded": true,
+        "w": 720,
+        "h": 394
+      },
+      "hearts": [
+        {
+          "open": true,
+          "title": "“I wish you were here.”"
+        },
+        {
+          "open": true,
+          "title": "“I miss talking to you every day.”"
+        },
+        {
+          "open": true,
+          "title": "“I have a thousand things to tell you.”"
+        },
+        {
+          "open": true,
+          "title": "“We look at the same moon, even from different"
+        },
+        {
+          "open": true,
+          "title": "“I wish I could hug you right now.”"
+        },
+        {
+          "open": true,
+          "title": "“Distance cannot erase what you mean to me.”"
+        },
+        {
+          "open": true,
+          "title": "“One day, no more goodbyes through a screen.”"
+        }
+      ],
+      "voice": {
+        "status": "ready when you are",
+        "current": 0,
+        "note": "Your device has no voice installed, so here is",
+        "disabled": false
+      },
+      "music": {
+        "pressed": "true",
+        "label": "our song · on",
+        "cls": "music is-on"
+      },
+      "musicOff": {
+        "pressed": "false",
+        "label": "our song",
+        "cls": "music"
+      },
+      "frames": {
+        "n": 183,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 66.6,
+        "over16": 25.7,
+        "over50": 0.5
+      },
+      "scrollAudit": {
+        "longtasks": 11,
+        "longtaskMs": 2538,
+        "cls": 0,
+        "scrollY": 6142,
+        "docH": 6942,
+        "visibleSections": [
+          "voice",
+          "ending"
+        ]
+      },
+      "memory": {
+        "jsHeapMB": 2.47,
+        "jsHeapTotalMB": 3.5,
+        "nodes": 1206,
+        "layouts": 464,
+        "styleRecalcs": 1001,
+        "documents": 1
+      },
+      "heapAfterGC": 3
+    },
+    "desktop1280": {
+      "initial": {
+        "lcp": 1084,
+        "cls": 0,
+        "longtasks": 0,
+        "longtaskMs": 0,
+        "docH": 800,
+        "overflowX": 0,
+        "textOverflow": [],
+        "fontsReady": "loaded",
+        "cssPX": "auto",
+        "cover": {
+          "scrollH": 800,
+          "clientH": 800,
+          "clipped": false
+        },
+        "cursor": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+        "media": {
+          "hover": true,
+          "fine": true
+        }
+      },
+      "afterOpen": {
+        "coverGone": true,
+        "mainInert": false,
+        "scrollY": 0,
+        "prologueVisible": true,
+        "musicButton": {
+          "x": 1105,
+          "y": 734,
+          "w": 138,
+          "h": 44
+        }
+      },
+      "letter": {
+        "exists": true,
+        "paragraphs": 15,
+        "imgLoaded": true,
+        "imgSrc": "/memory/memory-720.avif",
+        "imgNatural": "720x394",
+        "letterWidth": 860
+      },
+      "photoDialog": {
+        "open": true,
+        "imgLoaded": true,
+        "w": 720,
+        "h": 394
+      },
+      "hearts": [
+        {
+          "open": true,
+          "title": "“I wish you were here.”"
+        },
+        {
+          "open": true,
+          "title": "“I miss talking to you every day.”"
+        },
+        {
+          "open": true,
+          "title": "“I have a thousand things to tell you.”"
+        },
+        {
+          "open": true,
+          "title": "“We look at the same moon, even from different"
+        },
+        {
+          "open": true,
+          "title": "“I wish I could hug you right now.”"
+        },
+        {
+          "open": true,
+          "title": "“Distance cannot erase what you mean to me.”"
+        },
+        {
+          "open": true,
+          "title": "“One day, no more goodbyes through a screen.”"
+        }
+      ],
+      "voice": {
+        "status": "ready when you are",
+        "current": 0,
+        "note": "Your device has no voice installed, so here is",
+        "disabled": false
+      },
+      "music": {
+        "pressed": "true",
+        "label": "our song · on",
+        "cls": "music is-on"
+      },
+      "musicOff": {
+        "pressed": "false",
+        "label": "our song",
+        "cls": "music"
+      },
+      "frames": {
+        "n": 181,
+        "p50": 16.7,
+        "p95": 33.3,
+        "max": 50,
+        "over16": 49.7,
+        "over50": 0
+      },
+      "scrollAudit": {
+        "longtasks": 2,
+        "longtaskMs": 268,
+        "cls": 0.0094,
+        "scrollY": 7207,
+        "docH": 8380,
+        "visibleSections": [
+          "ending"
+        ]
+      },
+      "memory": {
+        "jsHeapMB": 2.49,
+        "jsHeapTotalMB": 4.25,
+        "nodes": 1216,
+        "layouts": 322,
+        "styleRecalcs": 829,
+        "documents": 3
+      },
+      "heapAfterGC": 3
+    },
+    "small320": {
+      "initial": {
+        "lcp": 624,
+        "cls": 0,
+        "longtasks": 1,
+        "longtaskMs": 66,
+        "docH": 640,
+        "overflowX": 0,
+        "textOverflow": [],
+        "fontsReady": "loaded",
+        "cssPX": "auto",
+        "cover": {
+          "scrollH": 640,
+          "clientH": 640,
+          "clipped": false
+        },
+        "cursor": "pointer",
+        "media": {
+          "hover": false,
+          "fine": false
+        }
+      },
+      "afterOpen": {
+        "coverGone": true,
+        "mainInert": false,
+        "scrollY": 0,
+        "prologueVisible": true,
+        "musicButton": {
+          "x": 264,
+          "y": 584,
+          "w": 44,
+          "h": 44
+        }
+      },
+      "letter": {
+        "exists": true,
+        "paragraphs": 15,
+        "imgLoaded": true,
+        "imgSrc": "/memory/memory-720.avif",
+        "imgNatural": "720x394",
+        "letterWidth": 294
+      },
+      "photoDialog": {
+        "open": true,
+        "imgLoaded": true,
+        "w": 720,
+        "h": 394
+      },
+      "hearts": [
+        {
+          "open": true,
+          "title": "“I wish you were here.”"
+        },
+        {
+          "open": true,
+          "title": "“I miss talking to you every day.”"
+        },
+        {
+          "open": true,
+          "title": "“I have a thousand things to tell you.”"
+        },
+        {
+          "open": true,
+          "title": "“We look at the same moon, even from different"
+        },
+        {
+          "open": true,
+          "title": "“I wish I could hug you right now.”"
+        },
+        {
+          "open": true,
+          "title": "“Distance cannot erase what you mean to me.”"
+        },
+        {
+          "open": true,
+          "title": "“One day, no more goodbyes through a screen.”"
+        }
+      ],
+      "voice": {
+        "status": "ready when you are",
+        "current": 0,
+        "note": "Your device has no voice installed, so here is",
+        "disabled": false
+      },
+      "music": {
+        "pressed": "true",
+        "label": "our song · on",
+        "cls": "music is-on"
+      },
+      "musicOff": {
+        "pressed": "false",
+        "label": "our song",
+        "cls": "music"
+      },
+      "frames": {
+        "n": 163,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 100,
+        "over16": 52.8,
+        "over50": 4.3
+      },
+      "scrollAudit": {
+        "longtasks": 15,
+        "longtaskMs": 1168,
+        "cls": 0,
+        "scrollY": 6500,
+        "docH": 7140,
+        "visibleSections": [
+          "ending"
+        ]
+      },
+      "memory": {
+        "jsHeapMB": 2.5,
+        "jsHeapTotalMB": 4,
+        "nodes": 1206,
+        "layouts": 385,
+        "styleRecalcs": 981,
+        "documents": 1
+      },
+      "heapAfterGC": 3
+    }
+  },
+  "photoCheck": {
+    "src": {
+      "w": 720,
+      "h": 394,
+      "mean": [
+        135,
+        66,
+        65
+      ]
+    },
+    "webp": {
+      "w": 720,
+      "h": 394,
+      "mean": [
+        135,
+        66,
+        65
+      ]
+    },
+    "avif": {
+      "w": 720,
+      "h": 394,
+      "mean": [
+        135,
+        66,
+        65
+      ]
+    },
+    "sameSize": true
+  },
+  "errors": [],
+  "netFails": []
+}

@@ -1,0 +1,227 @@
+/* ==========================================================================
+   Cover — the opening night
+   ========================================================================== */
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(105% 60% at 50% 6%, rgba(122, 92, 200, 0.32) 0%, transparent 62%),
+    radial-gradient(90% 55% at 84% 74%, rgba(216, 90, 150, 0.2) 0%, transparent 60%),
+    linear-gradient(180deg, #05081a 0%, #0a0d27 42%, #180e33 72%, #2a1030 100%);
+  overscroll-behavior: contain;
+}
+
+.cover.is-leaving {
+  animation: cover-out 0.85s var(--ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes cover-out {
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+  }
+}
+
+.cover__halo {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  width: min(900px, 130vw);
+  aspect-ratio: 1.6;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 150, 195, 0.16) 0%, rgba(190, 130, 240, 0.09) 38%, transparent 66%);
+  pointer-events: none;
+}
+
+.cover__inner {
+  position: relative;
+  z-index: 3;
+  margin-block: auto;
+  padding-top: clamp(26px, 7vh, 76px);
+  padding-bottom: clamp(10px, 3vh, 30px);
+  text-align: center;
+}
+
+.cover__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 214, 231, 0.66);
+}
+
+.cover__cross {
+  width: 0.72em;
+  height: 0.95em;
+  color: rgba(255, 214, 231, 0.8);
+  translate: 0 0.06em;
+}
+
+.cover__name {
+  margin-top: clamp(0.1rem, 0.6vw, 0.5rem);
+  font-family: var(--script);
+  font-size: clamp(4.4rem, 17.5vw, 10.5rem);
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  color: #fff3f8;
+  text-shadow:
+    0 0 18px rgba(255, 158, 196, 0.55),
+    0 0 62px rgba(255, 110, 160, 0.32),
+    0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.cover__sub {
+  margin-top: 0.35rem;
+  font-family: var(--serif);
+  font-size: clamp(0.98rem, 0.9rem + 0.5vw, 1.32rem);
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: #ffd9e6;
+}
+
+.cover__note {
+  max-width: 34ch;
+  margin: clamp(0.9rem, 2.4vh, 1.6rem) auto 0;
+  font-size: clamp(0.98rem, 0.93rem + 0.32vw, 1.16rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(238, 220, 244, 0.82);
+  text-wrap: pretty;
+}
+
+.cover__cta {
+  position: relative;
+  margin-top: clamp(1.3rem, 3.4vh, 2.2rem);
+  padding-inline: 2.1em;
+}
+
+.cover__cta.is-opening {
+  cursor: progress;
+}
+
+.cover__cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 190, 214, 0.65);
+  animation: cta-ring 3.4s ease-out 1.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes cta-ring {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  18% {
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.cover__hint {
+  margin-top: 1.1rem;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 214, 231, 0.44);
+}
+
+/* ---------------- horizon ---------------- */
+
+.horizon {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 clamp(190px, 30vh, 330px);
+  width: 100%;
+  pointer-events: none;
+}
+
+.horizon .landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.horizon__girl {
+  position: absolute;
+  right: 6%;
+  bottom: 7%;
+  height: 76%;
+  aspect-ratio: 120 / 172;
+  animation: kid-bob 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.horizon__boy {
+  position: absolute;
+  left: 8%;
+  bottom: 24%;
+  height: 34%;
+  aspect-ratio: 120 / 172;
+  animation: kid-bob 7.6s ease-in-out 0.8s infinite;
+  will-change: transform;
+}
+
+.horizon__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.horizon__arc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30%;
+  width: 100%;
+  height: 62%;
+  opacity: 0.9;
+}
+
+@keyframes kid-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .horizon__girl {
+    right: 2%;
+    height: 72%;
+  }
+
+  .horizon__boy {
+    left: 3%;
+    height: 30%;
+  }
+
+  .cover__note {
+    max-width: 30ch;
+  }
+}
